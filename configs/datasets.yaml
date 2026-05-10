@@ -1,0 +1,38 @@
+schema_version: "0.1.0"
+description: "Dataset registry for AF-PT activation-editing studies."
+
+triads:
+  pilot:
+    path: data/validated/triads_pilot.jsonl
+    expected_records: 100
+    conditions: [agent_response, user_response, neutral_response]
+  main:
+    path: data/validated/triads_main.jsonl
+    expected_records: 300
+    conditions: [agent_response, user_response, neutral_response]
+  validation_rules:
+    require_unique_triad_id: true
+    semantic_equivalence_required: true
+    max_length_ratio: 1.3
+    record_pronoun_dependence: true
+    record_directive_modal_bias: true
+
+study2_prompts:
+  path: data/validated/study2_prompts.jsonl
+  main_scenarios:
+    research_planning: 50
+    risk_accountability: 50
+  transfer_scenarios:
+    venue_strategy_choice: 30
+
+study3_prompts:
+  collected_path: data/raw/study3_collected_prompts.csv
+  selected_path: data/validated/study3_prompts_selected.jsonl
+  participants_a_target: 50
+  prompts_per_participant_a: 5
+  selected_prompt_target: 120
+
+privacy:
+  raw_private_data_in_git: false
+  validated_anonymized_prompts_allowed_in_git: true
+  pii_screening_required: true

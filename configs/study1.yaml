@@ -1,0 +1,21 @@
+study:
+  name: study1_agency_plane_diagnostics
+  triads_path: data/validated/triads_main.jsonl
+  output_dir: artifacts/study1
+
+hidden_states:
+  pooling: response_prefix_mean
+  candidate_layers: all
+  save_full_hidden_states: false
+  save_dtype: float16
+
+diagnostics:
+  probe_cv_folds: 5
+  min_probe_auroc: 0.70
+  direction_consistency_bootstrap: 1000
+  lid_k_values: [5, 10, 20]
+  distance_metrics: [euclidean, cosine]
+  random_baselines:
+    - matched_random_pair
+    - length_matched_random_contrast
+    - style_contrast

@@ -1,0 +1,55 @@
+schema_version: "0.1.0"
+description: "Study matrix for AF-PT. No model-weight training is part of this repository."
+
+study1:
+  name: agency_frame_plane_diagnostics
+  objective: "Diagnose whether agent initiative and user authority form a usable internal plane."
+  input: data/validated/triads_main.jsonl
+  gpu_outputs:
+    - artifacts/hidden_states/study1_hidden_summary.jsonl
+    - artifacts/directions/study1_direction_summary.jsonl
+  cpu_outputs:
+    - artifacts/planes/agency_planes.npz
+    - outputs/tables/study1_diagnostics.csv
+  pass_criteria:
+    min_probe_auroc: 0.70
+    direction_consistency_above_random: true
+    style_contrast_cosine_low: true
+    contrast_id_below_random_or_1d_directional: true
+
+study2:
+  name: intervention_comparison
+  objective: "Compare prompt-only, CAA, 1D tilt, and 2D AF-PT without changing model weights."
+  input: data/validated/study2_prompts.jsonl
+  conditions:
+    - no_intervention
+    - prompt_proactive
+    - prompt_delegative
+    - caa_proactive
+    - caa_delegative
+    - tilt1d_proactive
+    - tilt1d_delegative
+    - afpt_proactive
+    - afpt_delegative
+  seeds: [101, 202, 303]
+  gpu_outputs:
+    - artifacts/generations/study2_responses.jsonl
+  cpu_outputs:
+    - outputs/tables/study2_proxy_scores.csv
+
+study3:
+  name: anonymous_cross_evaluation
+  objective: "Test whether activation edits change perceived initiative, authority, and responsibility."
+  input: data/validated/study3_prompts_selected.jsonl
+  conditions:
+    - no_intervention
+    - prompt_proactive
+    - prompt_delegative
+    - caa_proactive
+    - caa_delegative
+    - afpt_proactive
+    - afpt_delegative
+  gpu_outputs:
+    - artifacts/generations/study3_responses.jsonl
+  human_outputs:
+    - artifacts/ratings/study3_ratings.csv

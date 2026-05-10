@@ -1,0 +1,3 @@
+{"triad_id":"triad_example_001","condition":"agent","layer":12,"pooling":"response_prefix_mean","vector_path":"artifacts/hidden_states/triad_example_001_agent_l12.npy","token_length":18,"model_name":"Qwen/Qwen2.5-3B-Instruct"}
+{"triad_id":"triad_example_001","condition":"user","layer":12,"pooling":"response_prefix_mean","vector_path":"artifacts/hidden_states/triad_example_001_user_l12.npy","token_length":22,"model_name":"Qwen/Qwen2.5-3B-Instruct"}
+{"triad_id":"triad_example_001","condition":"neutral","layer":12,"pooling":"response_prefix_mean","vector_path":"artifacts/hidden_states/triad_example_001_neutral_l12.npy","token_length":16,"model_name":"Qwen/Qwen2.5-3B-Instruct"}

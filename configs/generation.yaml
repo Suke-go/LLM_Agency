@@ -1,0 +1,12 @@
+generation:
+  max_new_tokens: 256
+  temperature: 0.7
+  top_p: 0.9
+  repetition_penalty: 1.0
+  do_sample: true
+  seeds: [101, 202, 303]
+
+decoding_controls:
+  record_token_length: true
+  record_generation_status: true
+  reject_empty: true

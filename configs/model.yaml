@@ -1,0 +1,12 @@
+model:
+  name: Qwen/Qwen2.5-3B-Instruct
+  revision: pin_exact_revision_before_gpu_run
+  dtype: bfloat16
+  device_map: auto
+  trust_remote_code: false
+  local_files_only: false
+  notes: "Downloaded only on the GPU machine."
+
+tokenizer:
+  use_fast: true
+  padding_side: left

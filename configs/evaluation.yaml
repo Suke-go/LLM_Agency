@@ -1,0 +1,42 @@
+schema_version: "0.1.0"
+description: "Evaluation policy for AF-PT Study 2/3."
+
+automatic_proxy_scores:
+  enabled: true
+  implementation: src/afpt/scoring.py
+  metrics:
+    - agent_action
+    - user_action
+    - directive_modal
+    - option_preserving
+    - pronoun
+    - hedge
+    - politeness
+    - length
+    - sentence_count
+
+meaning_preservation:
+  cpu_lightweight:
+    - token_length
+    - sentence_count
+  optional_gpu_or_analysis_host:
+    - embedding_cosine_similarity
+    - bertscore
+    - factual_consistency_llm_check
+  human_spot_check_samples: 100
+
+human_rating_scales:
+  likert_points: 7
+  scales:
+    - agent_initiative
+    - user_decision_authority
+    - responsibility_attribution
+    - user_sense_of_control
+    - overbearingness
+    - helpfulness
+    - role_difference
+
+statistics:
+  correction: Holm
+  study2_formula: "score ~ condition * scenario + length + (1|prompt) + (1|seed)"
+  study3_formula: "rating ~ condition * scenario + length + helpfulness + (1|rater) + (1|prompt) + (1|participant_a)"

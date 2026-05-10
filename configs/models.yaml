@@ -1,0 +1,23 @@
+schema_version: "0.1.0"
+description: "Model registry. This repo stores identities and revisions, not weights."
+
+primary_candidates:
+  - alias: qwen25_3b_instruct
+    model_id: Qwen/Qwen2.5-3B-Instruct
+    role: preferred_main
+    expected_use: Study 1 hidden-state extraction; Study 2/3 generation on GPU host
+  - alias: phi3_mini_4k_instruct
+    model_id: microsoft/Phi-3-mini-4k-instruct
+    role: backup_main
+    expected_use: English-only pilot or main model
+  - alias: gemma2_2b_it
+    model_id: google/gemma-2-2b-it
+    role: low_vram_fallback
+    expected_use: local pilot when VRAM is tight
+
+weight_policy:
+  download_in_this_repo: false
+  commit_weights: false
+  commit_tokenizers: false
+  gpu_host_pins_revision: true
+  gpu_host_records_model_sha_or_revision: true

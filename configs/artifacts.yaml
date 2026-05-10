@@ -1,0 +1,137 @@
+schema_version: "0.1.0"
+description: "Artifact schema and GPU handoff policy aligned with current AF-PT implementation."
+
+implementation_contract:
+  jsonl_schemas_source: "src/afpt/data_contracts.py"
+  manifest_source: "src/afpt/io.py:build_manifest"
+  repository_safety_source: "scripts/check_artifacts.py"
+  current_manifest_shape:
+    required_top_level_fields:
+      - "files"
+      - "file_count"
+    file_fields:
+      - "path"
+      - "bytes"
+      - "sha256"
+
+artifact_roots:
+  repository_artifact_dir: "artifacts"
+  cpu_artifact_root_env: "AFPT_ARTIFACT_ROOT"
+  gpu_artifact_root_env: "AFPT_GPU_ARTIFACT_ROOT"
+  model_root_env: "AFPT_MODEL_ROOT"
+
+jsonl_contracts:
+  triads:
+    validator: "python -m afpt.cli validate-triads"
+    id_field: "triad_id"
+    required_fields:
+      - "triad_id"
+      - "scenario"
+      - "prompt"
+      - "agent_response"
+      - "user_response"
+      - "neutral_response"
+    optional_fields:
+      - "metadata"
+  prompts:
+    validator: "python -m afpt.cli validate-prompts"
+    id_field: "prompt_id"
+    required_fields:
+      - "prompt_id"
+      - "scenario"
+      - "prompt"
+    optional_fields:
+      - "participant_a"
+      - "metadata"
+  generations:
+    validator: "python -m afpt.cli validate-generations"
+    id_field: "response_id"
+    required_fields:
+      - "response_id"
+      - "prompt_id"
+      - "scenario"
+      - "condition"
+      - "intervention_type"
+      - "target"
+      - "model_name"
+      - "seed"
+      - "temperature"
+      - "top_p"
+      - "max_new_tokens"
+      - "response_text"
+      - "token_length"
+      - "generation_status"
+    optional_fields:
+      - "metadata"
+      - "layer_mask"
+      - "step_mask"
+      - "eta"
+      - "theta_max_degrees"
+      - "error_type"
+      - "error_message"
+    current_failure_row_policy: "response_text must be non-empty even when generation_status is not ok."
+
+hidden_state_index:
+  status: "gpu_runner_skeleton_output"
+  required_fields:
+    - "triad_id"
+    - "condition"
+    - "layer"
+    - "pooling"
+    - "vector_path"
+    - "token_length"
+    - "model_name"
+  recommended_fields:
+    - "metadata.dtype"
+    - "metadata.shape"
+    - "metadata.source_field"
+  default_policy:
+    save_full_hidden_states: false
+    vector_paths_are_relative: false
+    payloads_in_git: false
+
+plane_artifacts:
+  basis_shape: "(2, hidden_dim)"
+  row_order:
+    row_0: "agent_initiative"
+    row_1: "user_authority"
+  fallback_required_when:
+    - "parallel_cosine_threshold exceeded"
+    - "user_residual_min_norm not met"
+  metadata_fields:
+    - "accepted_indices"
+    - "rejected_indices"
+    - "residual_norms"
+    - "eps"
+    - "max_axes"
+
+gpu_handoff:
+  allowed_inputs:
+    - "configs/"
+    - "data/validated/*.jsonl"
+    - "selected artifacts/planes/"
+    - "manifest.json"
+  default_returns:
+    - "validated JSONL outputs"
+    - "manifests"
+    - "logs"
+    - "small allowed samples"
+    - "plane metadata and diagnostics"
+  keep_off_repo:
+    - "base model weights"
+    - "checkpoint binaries"
+    - "full activation caches"
+    - "large generated corpora"
+    - "machine-local path overrides"
+    - "secrets"
+
+forbidden_repository_suffixes:
+  enforced_outside_references_repos:
+    - ".bin"
+    - ".ckpt"
+    - ".gguf"
+    - ".h5"
+    - ".onnx"
+    - ".pt"
+    - ".pth"
+    - ".safetensors"

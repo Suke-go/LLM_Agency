@@ -1,0 +1,30 @@
+schema_version: "0.1.0"
+description: "Global reproducibility policy for AF-PT activation-editing experiments."
+
+seeds:
+  global: 20260510
+  generation: [101, 202, 303]
+  bootstrap: 20260510
+  permutation_test: 20260510
+
+config_snapshot:
+  required: true
+  include_globs:
+    - configs/*.yaml
+    - docs/*.md
+  hash_algorithm: sha256
+
+artifact_policy:
+  manifest_required: true
+  checksums_required: true
+  immutable_artifact_ids: true
+  failed_runs_are_artifacts: true
+  path_style: relative-to-repo-root
+
+variance_policy:
+  exact_generation_reproducibility_target: best_effort
+  nondeterminism_must_be_reported: true
+  accepted_sources:
+    - gpu_kernel_nondeterminism
+    - sampling_temperature
+    - transformer_generation_cache_behavior

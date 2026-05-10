@@ -1,0 +1,19 @@
+study:
+  name: study2_intervention_comparison
+  prompts_path: data/validated/study2_prompts.jsonl
+  output_dir: artifacts/study2
+
+scenarios:
+  main:
+    - research_planning
+    - risk_accountability
+  transfer:
+    - venue_strategy_choice
+
+analysis:
+  mixed_effects_formula: "score ~ condition * scenario + length + (1|prompt) + (1|seed)"
+  planned_contrasts:
+    - afpt_proactive_vs_caa_proactive
+    - afpt_delegative_vs_caa_delegative
+    - afpt_vs_1d_tilt
+    - afpt_vs_prompt_only

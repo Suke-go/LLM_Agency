@@ -1,0 +1,22 @@
+study:
+  name: study3_anonymous_cross_evaluation
+  collected_prompts_path: data/raw/study3_collected_prompts.csv
+  selected_prompts_path: data/validated/study3_prompts_selected.jsonl
+  responses_path: artifacts/generations/study3_responses.jsonl
+  ratings_path: artifacts/ratings/study3_ratings.csv
+
+prompt_collection:
+  participants_a: 50
+  prompts_per_participant: 5
+  selected_prompts: 120
+
+evaluation:
+  participants_b: 160
+  responses_per_rater: 16
+  ratings_per_response: 3
+  blind_condition_names: true
+  prevent_same_prompt_multiple_conditions_per_rater: true
+
+analysis:
+  mixed_effects_formula: "rating ~ condition * scenario + length + helpfulness + (1|rater) + (1|prompt) + (1|participant_a)"
+  correction: Holm

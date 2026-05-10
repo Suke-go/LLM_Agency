@@ -1,0 +1,41 @@
+schema_version: "0.1.0"
+description: "Contract for transferring AF-PT artifacts to and from the GPU workstation."
+
+inbound_to_gpu:
+  required:
+    - configs/
+    - data/validated/
+    - src/afpt/
+    - scripts/
+  optional:
+    - artifacts/planes/
+  disallowed:
+    - model weights committed to repo
+    - secrets in committed configs
+    - raw participant PII
+
+outbound_from_gpu:
+  required:
+    - artifacts/hidden_states/hidden_state_summary.jsonl
+    - artifacts/generations/study2_responses.jsonl
+    - artifacts/generations/study3_responses.jsonl
+    - artifacts/manifest.json
+  optional:
+    - artifacts/directions/
+    - logs/
+  keep_off_git:
+    - full hidden-state tensors
+    - model caches
+    - large raw generation dumps
+
+environment_capture:
+  required: true
+  fields:
+    - os
+    - python_version
+    - cuda_version
+    - gpu_name
+    - gpu_memory_gb
+    - torch_version
+    - transformers_version
+    - model_revision

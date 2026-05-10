@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Large or machine-local experiment outputs.
+artifacts/
+outputs/
+logs/
+data/raw/
+data/interim/
+
+# Local reference checkouts are useful during development but should not be
+# shipped as part of this repository.
+references/repos/
+
+# Model caches and weights must stay off this repo.
+models/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt

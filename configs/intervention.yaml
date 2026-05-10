@@ -1,0 +1,20 @@
+intervention:
+  selected_layers: []
+  selected_steps:
+    start: 1
+    end: 16
+  eta: 0.6
+  theta_max_degrees: 20.0
+  parallel_cosine_threshold: 0.85
+  user_residual_min_norm: 1.0e-6
+
+conditions:
+  - no_intervention
+  - prompt_proactive
+  - prompt_delegative
+  - caa_proactive
+  - caa_delegative
+  - tilt1d_proactive
+  - tilt1d_delegative
+  - afpt_proactive
+  - afpt_delegative

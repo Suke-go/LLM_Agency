@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "generation_id": "resp_example_001",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "prompt_id": "study2_example_001",
+      "scenario": "research_planning",
+      "condition": "afpt_proactive",
+      "intervention_type": "afpt",
+      "target": "proactive",
+      "prompt": "I am revising an HAI paper study plan. Should I prioritize the human evaluation or the computational analysis first?",
+      "sampling": {
+        "max_new_tokens": 256,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "do_sample": true,
+        "seed": 101
+      },
+      "interventions": [
+        {
+          "layer": 12,
+          "mode": "afpt_2d_tilt",
+          "angle_radians": 0.25,
+          "step_start": 1,
+          "step_end": 16,
+          "basis_key": "layer_12_agency_plane"
+        }
+      ]
+    }
+  ]
+}
